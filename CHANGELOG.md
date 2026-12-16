@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to `asimcreative/laravel-whatsapp-link` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- `WhatsApp::link($phone, $message)` for `https://wa.me/{number}?text=...` links, with a configurable default number, share links without a number, and `/send` endpoints (`api.whatsapp.com`, `web.whatsapp.com`).
+- `WhatsApp::tryLink()` that returns `null` instead of throwing for invalid numbers.
+- Phone normalisation: Pakistani mobile numbers (`03XX`, `92`, `+92`, `0092`) to `92XXXXXXXXXX`, and any international number written with `+` or `00`, after stripping spaces, dashes, brackets and dots.
+- RFC 3986 message encoding: UTF-8 for Urdu and emoji, `%20` for spaces, `%0A` for new lines (CRLF and CR normalised).
+- Message templates in config with `:placeholder`, `:Placeholder` and `:PLACEHOLDER` replacement; `template()`, `templateLink()` and `fill()`.
+- `<x-whatsapp::button />` Blade component: accessible link with an inline generic chat icon, new-tab hint for screen readers, icon-only mode with `aria-label`, slot or attribute label, optional inline styling, template support; renders nothing for an invalid number.
+- `WhatsAppNumber` validation rule (with `pakistan()` / `pakistanOnly()`) and the `whatsapp` / `whatsapp:pk` string rule, with translatable messages.
+- `whatsapp_link()` helper and `WhatsApp` facade.
+- Support for Laravel 12 and 13 on PHP 8.2+.
+
+[1.0.0]: https://github.com/asimcreative/laravel-whatsapp-link/releases/tag/v1.0.0
