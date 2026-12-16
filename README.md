@@ -1,10 +1,8 @@
 # Laravel WhatsApp Link
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/asimcreative/laravel-whatsapp-link.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link)
-[![PHP Version](https://img.shields.io/packagist/php-v/asimcreative/laravel-whatsapp-link.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-whatsapp-link.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link)
-[![License](https://img.shields.io/packagist/l/asimcreative/laravel-whatsapp-link.svg?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
 WhatsApp click-to-chat links for Laravel that work with the phone numbers your customers actually type.
 
@@ -33,8 +31,11 @@ WhatsApp::link('0300-1234567', "Assalam o Alaikum!\nIs this available?");
 
 ## Installation
 
+Not on Packagist yet, so Composer installs it straight from GitHub.
+
 ```bash
-composer require asimcreative/laravel-whatsapp-link
+composer config repositories.laravel-whatsapp-link vcs https://github.com/asimcreative/laravel-whatsapp-link
+composer require asimcreative/laravel-whatsapp-link:^1.0
 ```
 
 The service provider and the `WhatsApp` facade alias are registered automatically.
