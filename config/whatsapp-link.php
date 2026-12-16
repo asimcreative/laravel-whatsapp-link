@@ -52,4 +52,26 @@ return [
         'support' => 'Hello, I need help with order #:order.',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Button component
+    |--------------------------------------------------------------------------
+    |
+    | Defaults for <x-whatsapp::button />. Every option can be overridden
+    | per button with an attribute of the same name.
+    |
+    | "styled" adds a small inline style (green pill, white text, 5.3:1
+    | contrast) so the button looks right without any CSS. Turn it off to
+    | style the "class" yourself.
+    |
+    */
+
+    'button' => [
+        'label' => 'Chat on WhatsApp',
+        'class' => 'whatsapp-button',
+        'styled' => true,
+        'new_tab' => true,
+        'new_tab_hint' => '(opens in a new tab)',
+    ],
+
 ];

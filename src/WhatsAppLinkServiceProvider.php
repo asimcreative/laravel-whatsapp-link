@@ -8,6 +8,7 @@ use AsimCreative\WhatsAppLink\Rules\WhatsAppNumber;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Validation\Factory as ValidationFactory;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\Compilers\BladeCompiler;
 
 final class WhatsAppLinkServiceProvider extends ServiceProvider
 {
@@ -31,7 +32,12 @@ final class WhatsAppLinkServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'whatsapp');
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'whatsapp');
+
+        $this->callAfterResolving('blade.compiler', static function (BladeCompiler $blade): void {
+            $blade->componentNamespace('AsimCreative\\WhatsAppLink\\View\\Components', 'whatsapp');
+        });
 
         $this->callAfterResolving('validator', static function (ValidationFactory $validator, Application $app): void {
             $validator->extend(
@@ -58,6 +64,10 @@ final class WhatsAppLinkServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../config/whatsapp-link.php' => $this->app->configPath('whatsapp-link.php'),
             ], 'whatsapp-link-config');
+
+            $this->publishes([
+                __DIR__.'/../resources/views' => $this->app->resourcePath('views/vendor/whatsapp'),
+            ], 'whatsapp-link-views');
 
             $this->publishes([
                 __DIR__.'/../lang' => $this->app->langPath('vendor/whatsapp'),
