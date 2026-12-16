@@ -40,7 +40,10 @@
     "autoload": {
         "psr-4": {
             "AsimCreative\\WhatsAppLink\\": "src/"
-        }
+        },
+        "files": [
+            "src/helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -54,7 +57,10 @@
         "laravel": {
             "providers": [
                 "AsimCreative\\WhatsAppLink\\WhatsAppLinkServiceProvider"
-            ]
+            ],
+            "aliases": {
+                "WhatsApp": "AsimCreative\\WhatsAppLink\\Facades\\WhatsApp"
+            }
         }
     },
     "config": {
