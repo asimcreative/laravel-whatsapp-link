@@ -1,0 +1,65 @@
+{
+    "name": "asimcreative/laravel-whatsapp-link",
+    "description": "Build WhatsApp click-to-chat links in Laravel: phone normalisation (Pakistani and international formats), correct URL encoding for Urdu, emoji and new lines, message templates, an accessible Blade button component and a validation rule.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "whatsapp",
+        "click-to-chat",
+        "wa.me",
+        "phone-number",
+        "pakistan",
+        "blade-component",
+        "validation"
+    ],
+    "homepage": "https://github.com/asimcreative/laravel-whatsapp-link",
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/asimcreative/laravel-whatsapp-link/issues",
+        "source": "https://github.com/asimcreative/laravel-whatsapp-link"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/translation": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0",
+        "illuminate/view": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AsimCreative\\WhatsAppLink\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimCreative\\WhatsAppLink\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AsimCreative\\WhatsAppLink\\WhatsAppLinkServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
