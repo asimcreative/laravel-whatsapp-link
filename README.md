@@ -1,13 +1,12 @@
-# Laravel WhatsApp Link
+# Laravel WhatsApp Link: WhatsApp click-to-chat links and Blade button for Laravel
 
-[![CI](https://github.com/asimcreative/laravel-whatsapp-link/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-whatsapp-link/actions/workflows/ci.yml)
-[![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-whatsapp-link.svg)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-whatsapp-link.svg)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link)
-[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
-[![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+Laravel WhatsApp Link is a free, open-source package for Laravel 12 and 13 that builds WhatsApp click-to-chat (`wa.me`) links from the phone numbers your customers actually type, encodes the message correctly (Urdu, emoji and new lines included), fills message templates, and gives you an accessible Blade button and a validation rule. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-WhatsApp click-to-chat links for Laravel that work with the phone numbers your customers actually type.
+[![CI](https://github.com/asimcreative/laravel-whatsapp-link/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-whatsapp-link/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-whatsapp-link.svg)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-whatsapp-link.svg)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net) [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+
+```bash
+composer require asimcreative/laravel-whatsapp-link
+```
 
 `0300-1234567`, `+92 (300) 123 4567`, `0092 300 1234567`, `0044 7911 123456`: people type phone numbers in many ways, and `wa.me` only accepts one of them. This package normalises the number, encodes the message correctly (Urdu, emoji and new lines included), fills message templates, and gives you an accessible Blade button and a validation rule.
 
@@ -250,6 +249,32 @@ Messages come from `lang/vendor/whatsapp/{locale}/validation.php`; a `validation
 | `encode(string\|Stringable $message)` | percent-encoded text |
 
 `AsimCreative\WhatsAppLink\PhoneNumber`: `normalize()`, `isValid()`, `isPakistaniMobile()`, `clean()`.
+
+## FAQ
+
+### Is Laravel WhatsApp Link free?
+
+Yes. It is open source under the MIT License and installs from Packagist with `composer require asimcreative/laravel-whatsapp-link`. The service provider and the `WhatsApp` facade alias are registered automatically.
+
+### Which Laravel and PHP versions are supported?
+
+Laravel 12 and 13 on PHP 8.2 or newer. CI runs the tests on PHP 8.2, 8.3 and 8.4 with Laravel 12, on PHP 8.3 and 8.4 with Laravel 13, and once with the lowest allowed dependency versions.
+
+### Do I need the WhatsApp Business API or an API key?
+
+No. The package builds click-to-chat links that open WhatsApp with the number and message filled in; the visitor presses send. It does not send messages from your server.
+
+### Which phone number formats does it accept?
+
+Pakistani mobile numbers written as `03XX`, `92`, `+92` or `0092` (with spaces, dashes or brackets) are normalised to `92XXXXXXXXXX`, and any international number written with `+` or `00` works too. Invalid numbers throw `InvalidPhoneNumber`, or return `null` with `tryLink()`.
+
+### Do Urdu text and emoji work in the message?
+
+Yes. Messages are encoded per RFC 3986: Urdu and emoji as UTF-8, `%20` for spaces and `%0A` for new lines, so the text arrives in WhatsApp as written.
+
+### Is this package affiliated with WhatsApp?
+
+No. WhatsApp is a trademark of its owner, and this package is not affiliated with or endorsed by WhatsApp.
 
 ## Testing
 
