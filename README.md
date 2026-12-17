@@ -1,5 +1,8 @@
 # Laravel WhatsApp Link
 
+[![CI](https://github.com/asimcreative/laravel-whatsapp-link/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-whatsapp-link/actions/workflows/ci.yml)
+[![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-whatsapp-link.svg)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link)
+[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-whatsapp-link.svg)](https://packagist.org/packages/asimcreative/laravel-whatsapp-link)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -31,11 +34,8 @@ WhatsApp::link('0300-1234567', "Assalam o Alaikum!\nIs this available?");
 
 ## Installation
 
-Not on Packagist yet, so Composer installs it straight from GitHub.
-
 ```bash
-composer config repositories.laravel-whatsapp-link vcs https://github.com/asimcreative/laravel-whatsapp-link
-composer require asimcreative/laravel-whatsapp-link:^1.0
+composer require asimcreative/laravel-whatsapp-link
 ```
 
 The service provider and the `WhatsApp` facade alias are registered automatically.
