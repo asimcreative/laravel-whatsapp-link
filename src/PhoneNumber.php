@@ -40,7 +40,7 @@ final class PhoneNumber
             return null;
         }
 
-        $clean = self::clean((string) $phone);
+        $clean = self::clean(self::dropTrunkZero((string) $phone));
 
         if (preg_match(self::PAKISTAN_MOBILE, $clean, $match) === 1) {
             return '92'.$match[1];
@@ -73,6 +73,16 @@ final class PhoneNumber
         $normalized = self::normalize($phone);
 
         return $normalized !== null && preg_match('/^923\d{9}$/', $normalized) === 1;
+    }
+
+    /**
+     * "+44 (0)7911 123456", "+92 (0)300 1234567": the bracketed trunk zero
+     * is not dialled after a country code. Left in, it would turn into a
+     * wrong number (447911...) once the brackets are stripped.
+     */
+    private static function dropTrunkZero(string $phone): string
+    {
+        return preg_replace('/^(\s*(?:\+\s*\d{1,3}|00\d{1,3}|92))[\s\x{00A0}\x{2007}\x{202F}]*\(\s*0\s*\)/u', '$1 ', $phone) ?? $phone;
     }
 
     /**

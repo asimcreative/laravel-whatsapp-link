@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-whatsapp-link` are documented in th
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A trunk zero written in brackets after the country code, such as `+44 (0)7911 123456` or `+92 (0)300 1234567`, is now dropped. Before, only the brackets were removed, so the zero stayed in the number and the link pointed to a wrong number (`4407911123456`, `9203001234567`).
+
 ## [1.0.1] - 2026-12-16
 
 ### Changed
