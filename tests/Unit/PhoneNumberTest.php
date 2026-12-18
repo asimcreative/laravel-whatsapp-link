@@ -32,6 +32,9 @@ final class PhoneNumberTest extends TestCase
         yield 'surrounding whitespace' => ["  0300 1234567\n"];
         yield 'non-breaking spaces' => ["0300\u{00A0}1234567"];
         yield 'tab separated' => ["0300\t1234567"];
+        yield 'plus 92 with bracketed trunk zero' => ['+92 (0)300 1234567'];
+        yield '0092 with bracketed trunk zero' => ['0092(0)3001234567'];
+        yield '92 with bracketed trunk zero' => ['92 (0) 300-1234567'];
     }
 
     #[Test]
@@ -63,6 +66,9 @@ final class PhoneNumberTest extends TestCase
         yield 'Saudi with 00' => ['00966 50 123 4567', '966501234567'];
         yield 'India' => ['+91 98765 43210', '919876543210'];
         yield 'Pakistani landline' => ['+92 21 3456 7890', '922134567890'];
+        yield 'UK with bracketed trunk zero' => ['+44 (0)7911 123456', '447911123456'];
+        yield 'UK with 00 and bracketed trunk zero' => ['0044 (0) 7911 123456', '447911123456'];
+        yield 'Pakistani landline with bracketed trunk zero' => ['+92 (0)21 3456 7890', '922134567890'];
     }
 
     #[Test]
