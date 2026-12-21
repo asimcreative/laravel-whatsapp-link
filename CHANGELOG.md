@@ -11,6 +11,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - A trunk zero written in brackets after the country code, such as `+44 (0)7911 123456` or `+92 (0)300 1234567`, is now dropped. Before, only the brackets were removed, so the zero stayed in the number and the link pointed to a wrong number (`4407911123456`, `9203001234567`).
 - `whatsapp:pk` ignored custom validation messages (passed to the validator, or a `validation.whatsapp` line in the application) and always showed the package text. Custom messages now win for both string rules, as the README says.
 - The message of the `whatsapp` string rule was translated once, when the validator was first used, so it stayed in that language after the locale changed (queue workers, Octane). It now follows the current locale.
+- Numbers copied from a contacts app or a web page were rejected because of characters nobody can see: direction marks around the number (`U+202A`, `U+202C`, `U+200E`), en dashes and non-breaking hyphens. They are now cleaned up before the number is checked.
+
+### Added
+
+- Numbers typed with Urdu or Arabic digits, such as `۰۳۰۰ ۱۲۳۴۵۶۷`, are accepted by links, the button and the validation rules.
 
 ## [1.0.1] - 2026-12-16
 
