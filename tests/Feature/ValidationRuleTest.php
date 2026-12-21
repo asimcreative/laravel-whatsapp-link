@@ -94,6 +94,34 @@ final class ValidationRuleTest extends TestCase
     }
 
     #[Test]
+    public function custom_messages_also_win_for_the_pakistan_rule(): void
+    {
+        $validator = Validator::make(['phone' => '123'], ['phone' => 'whatsapp:pk'], ['phone.whatsapp' => 'Check the :attribute.']);
+        $this->assertSame('Check the phone.', $validator->errors()->first('phone'));
+
+        $this->app['translator']->addLines(['validation.whatsapp' => 'Sahi WhatsApp number likhein.'], 'en');
+        $validator = Validator::make(['phone' => '123'], ['phone' => 'whatsapp:pk']);
+        $this->assertSame('Sahi WhatsApp number likhein.', $validator->errors()->first('phone'));
+    }
+
+    #[Test]
+    public function the_string_rule_follows_the_current_locale(): void
+    {
+        $this->app['translator']->addLines([
+            'validation.whatsapp' => ':attribute: number durust nahin.',
+            'validation.whatsapp_pk' => ':attribute: Pakistani number durust nahin.',
+        ], 'ur', 'whatsapp');
+        $message = fn (string $rule): string => Validator::make(['phone' => '123'], ['phone' => $rule])->errors()->first('phone');
+
+        $this->assertStringStartsWith('The phone must be', $message('whatsapp'));
+
+        // The locale changes after the validator was first used, as in a queue worker.
+        $this->app->setLocale('ur');
+        $this->assertSame('phone: number durust nahin.', $message('whatsapp'));
+        $this->assertSame('phone: Pakistani number durust nahin.', $message('whatsapp:pk'));
+    }
+
+    #[Test]
     public function empty_values_are_left_to_required_and_nullable(): void
     {
         $this->assertTrue(Validator::make(['phone' => null], ['phone' => ['nullable', new WhatsAppNumber]])->passes());
