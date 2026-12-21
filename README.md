@@ -111,7 +111,7 @@ With `endpoint` set to `https://api.whatsapp.com/send`, links look like `https:/
 
 ### Phone numbers
 
-A trunk zero written in brackets right after the country code, as in `+44 (0)7911 123456` or `+92 (0)300 1234567`, is dropped, because it is not dialled from abroad. Separators (spaces, `-`, `(`, `)`, `.`) are removed next. Then:
+A trunk zero written in brackets right after the country code, as in `+44 (0)7911 123456` or `+92 (0)300 1234567`, is dropped, because it is not dialled from abroad. Invisible marks from copied numbers, typographic dashes and Urdu or Arabic digits (`۰۳۰۰`) are cleaned up as well. Separators (spaces, `-`, `(`, `)`, `.`) are removed next. Then:
 
 | input | result | rule |
 |-------|--------|------|
@@ -122,6 +122,7 @@ A trunk zero written in brackets right after the country code, as in `+44 (0)791
 | `+44 7911 123456` | `447911123456` | international with `+`: 8 to 15 digits, no leading 0 |
 | `0044 7911 123456` | `447911123456` | international with `00` |
 | `+1 (415) 555.2671` | `14155552671` | |
+| `۰۳۰۰ ۱۲۳۴۵۶۷` | `923001234567` | Urdu or Arabic digits |
 | `+44 (0)7911 123456` | `447911123456` | bracketed trunk zero dropped |
 | `3001234567` | invalid | no prefix |
 | `07911 123456` | invalid | local number of another country |

@@ -32,6 +32,12 @@ final class PhoneNumberTest extends TestCase
         yield 'surrounding whitespace' => ["  0300 1234567\n"];
         yield 'non-breaking spaces' => ["0300\u{00A0}1234567"];
         yield 'tab separated' => ["0300\t1234567"];
+        yield 'copied from a contacts app' => ["\u{202A}+92 300 1234567\u{202C}"];
+        yield 'left-to-right mark' => ["\u{200E}0300 1234567"];
+        yield 'en dash' => ["0300\u{2013}1234567"];
+        yield 'non-breaking hyphen' => ["0300\u{2011}1234567"];
+        yield 'Urdu digits' => ['۰۳۰۰ ۱۲۳۴۵۶۷'];
+        yield 'Arabic digits' => ['+٩٢ ٣٠٠ ١٢٣٤٥٦٧'];
         yield 'plus 92 with bracketed trunk zero' => ['+92 (0)300 1234567'];
         yield '0092 with bracketed trunk zero' => ['0092(0)3001234567'];
         yield '92 with bracketed trunk zero' => ['92 (0) 300-1234567'];
@@ -97,6 +103,7 @@ final class PhoneNumberTest extends TestCase
         yield 'plus with zero country code' => ['+0300 1234567'];
         yield 'plus too short' => ['+123456'];
         yield 'plus too long' => ['+1234567890123456'];
+        yield 'only invisible characters' => ["\u{202A}\u{202C}"];
         yield 'letters inside' => ['+44 79II 123456'];
         yield 'double plus' => ['++447911123456'];
         yield 'plus in the middle' => ['44+7911123456'];

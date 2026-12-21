@@ -26,6 +26,17 @@ final class PhoneNumber
     private const SEPARATORS = '/[\s\-().\x{00A0}\x{2007}\x{202F}]+/u';
 
     /**
+     * Urdu/Persian and Arabic digits, and the full-width plus sign.
+     */
+    private const CHARACTERS = [
+        '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+        '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+        '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+        '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+        '＋' => '+',
+    ];
+
+    /**
      * Normalise a phone number, or return null when it is not one we can
      * link to.
      *
@@ -40,7 +51,7 @@ final class PhoneNumber
             return null;
         }
 
-        $clean = self::clean(self::dropTrunkZero((string) $phone));
+        $clean = self::clean(self::dropTrunkZero(self::plainText((string) $phone)));
 
         if (preg_match(self::PAKISTAN_MOBILE, $clean, $match) === 1) {
             return '92'.$match[1];
@@ -73,6 +84,19 @@ final class PhoneNumber
         $normalized = self::normalize($phone);
 
         return $normalized !== null && preg_match('/^923\d{9}$/', $normalized) === 1;
+    }
+
+    /**
+     * Undo what copying and phone keyboards add to a number: invisible
+     * marks (contact apps wrap numbers in U+202A ... U+202C), typographic
+     * dashes, a full-width plus, and Urdu or Arabic digits.
+     */
+    private static function plainText(string $phone): string
+    {
+        $phone = preg_replace('/[\p{Cf}]+/u', '', $phone) ?? $phone;
+        $phone = preg_replace('/[\p{Pd}\x{2212}]/u', '-', $phone) ?? $phone;
+
+        return strtr($phone, self::CHARACTERS);
     }
 
     /**
